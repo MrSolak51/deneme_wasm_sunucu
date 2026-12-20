@@ -1,5 +1,6 @@
 import asyncio
 import json
+import os
 import websockets
 
 # Aktif istemciler: websocket -> kullanıcı adı
