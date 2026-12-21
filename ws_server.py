@@ -10,6 +10,7 @@ clients = {}
 async def broadcast_users():
     """Aktif kullanıcı listesini tüm istemcilere gönder."""
     users = sorted(clients.values())
+    print(f"[users] broadcasting: {users}")
     msg = json.dumps({"type": "users", "users": users}, ensure_ascii=False)
     for ws in list(clients.keys()):
         try:
@@ -60,6 +61,7 @@ async def handler(websocket):
             hello = json.loads(hello_raw)
             name = (hello.get("name") or "Anonim").strip() or "Anonim"
         except (json.JSONDecodeError, AttributeError):
+            print(f"[!] Geçersiz ilk mesaj: {hello_raw!r}")
             await websocket.close(code=1008, reason="Invalid hello")
             return
 
